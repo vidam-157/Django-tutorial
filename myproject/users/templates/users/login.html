@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    User Login
+{% endblock %}
+
+{% block content %}
+    <h1> User Login </h1>
+    <form class="form-width-validation" action="{% url 'users:login'%}" method="post">
+        {% csrf_token %}  {% comment %} Security reasons {% endcomment %}
+        {{ form }}
+
+        {% if request.GET.next %}
+            <input type="hidden" name="next" value="{{request.GET.next}}" />
+        {% endif %}
+        
+        <button class="form-submit"> Submit </button> 
+        {% comment %} If there is only one button by default it will be a Submit button {% endcomment %}
+    </form>
+{% endblock %}
+
+{% comment %} 
+If I tried to fo to the new post page and if I redirected to the login it should take me to the new post page
+{% endcomment %}

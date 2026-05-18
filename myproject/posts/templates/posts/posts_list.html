@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Posts Lists
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1> Posts Lists </h1>
+
+        {% for post in posts %}
+        <article class="post">
+            <h2>
+                <a href="{% url 'posts:page' slug=post.slug %}">
+                    {% comment %} 
+                        Now this will pass that slug value for post to our function and then the 
+                        views should recive it
+                    {% endcomment %}
+                    {{ post.title }}
+                </a>
+            </h2>
+            <p>{{ post.date }} by {{ post.author }}</p>
+            <p>{{ post.body }}</p>
+        </article>
+        {% endfor %}
+    </section>
+{% endblock %}

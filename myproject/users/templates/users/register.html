@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register a Users
+{% endblock %}
+
+{% block content %}
+    <h1> Register a new user </h1>
+    <form class="form-width-validation" action="{% url 'users:register'%}" method="post">
+        {% csrf_token %}  {% comment %} Security reasons {% endcomment %}
+        {{ form }}
+        <button class="form-submit"> Submit </button> 
+        {% comment %} If there is only one button by default it will be a Submit button {% endcomment %}
+    </form>
+{% endblock %}

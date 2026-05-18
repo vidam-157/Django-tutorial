@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block content %}
+    <h1> Home </h1>
+    <p> Chcek out my <a href='/about'> About </a> page. </p>
+{% endblock %}
+
+
+{% comment %}
+
+    The following is the inital 'home.html' code. But when using the reusable layout template we
+    can write the same code as above
+
+    <!DOCTYPE html>
+    {% load static %}
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Home</title>
+        <link rel='stylesheet' href="{% static 'css/style.css' %}">
+    </head>
+    <body>
+        <h1>Home</h1>
+        <p>Chcekout my <a href="/about"> About </a> page.</p>
+    </body>
+    </html> 
+
+{% endcomment %}
